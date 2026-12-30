@@ -3,7 +3,8 @@ import { z } from "zod";
 const schema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("production"),
-    PORT: z.coerce.number().int().default(4000),
+    // Not PORT: tools that start the web app set that for every process, and the two would collide.
+    API_PORT: z.coerce.number().int().default(4000),
     WEB_URL: z.url().transform((value) => new URL(value).origin),
     DATABASE_URL: z.string().startsWith("postgres"),
     DATABASE_POOL_SIZE: z.coerce.number().int().min(1).max(100).default(10),
