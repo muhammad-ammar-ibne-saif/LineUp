@@ -10,6 +10,3 @@ coverage/
 qa-output/
 .postgres/
 .vercel/
-
-.vercel
-.env*

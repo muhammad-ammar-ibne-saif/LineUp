@@ -22,7 +22,8 @@ export type Config = z.infer<typeof schema>;
 export const CONFIG = Symbol("CONFIG");
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const result = schema.safeParse(env);
+  // Vercel chooses the port and waits for the app there.
+  const result = schema.safeParse(env.VERCEL ? { ...env, API_PORT: env.PORT } : env);
   if (result.success) return result.data;
   // Names only: values may be secrets.
   const problems = result.error.issues.map((issue) => `  ${issue.path.join(".")}: ${issue.message}`);
