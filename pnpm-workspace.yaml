@@ -8,6 +8,8 @@ childConcurrency: 1
 # Install scripts are refused unless listed here as true.
 allowBuilds:
   "@embedded-postgres/windows-x64": true
+  "@embedded-postgres/linux-x64": true
+  "@embedded-postgres/darwin-arm64": true
   "@swc/core": false
   esbuild: false
   sharp: false
