@@ -1,4 +1,4 @@
-import { createApp } from "./app.js";
+import { createApp } from "./create-app.js";
 import { CONFIG, type Config } from "./common/config.js";
 import { logger } from "./common/logger.js";
 

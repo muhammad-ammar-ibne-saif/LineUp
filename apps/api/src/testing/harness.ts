@@ -85,7 +85,7 @@ export async function startHarness() {
     SMTP_URL: "",
     MAIL_FROM: "test@callcenter.localhost",
   });
-  const { createApp } = await import("../app.js");
+  const { createApp } = await import("../create-app.js");
   const app = await createApp();
   const inbox: Mail[] = [];
   app.get(Mailer).send = async (mail) => (inbox.push(mail), true);
