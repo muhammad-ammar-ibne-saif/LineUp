@@ -75,7 +75,7 @@ export const leadListSchema = z.object({
 });
 export type LeadList = z.infer<typeof leadListSchema>;
 
-export const IMPORT_LIMITS = { bytes: 5 * 1024 * 1024, rows: 20_000, columns: 60 } as const;
+export const IMPORT_LIMITS = { bytes: 4 * 1024 * 1024, rows: 20_000, columns: 60 } as const;
 export const IMPORT_FIELDS = {
   name: "Full name",
   firstName: "First name",

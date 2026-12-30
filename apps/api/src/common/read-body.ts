@@ -9,7 +9,7 @@ export async function readBody(request: Request, limit: number): Promise<Buffer>
   for await (const chunk of request as AsyncIterable<Buffer>) {
     size += chunk.length;
     if (size > limit) {
-      throw new AppError(HttpStatus.PAYLOAD_TOO_LARGE, "file_too_large", "Files can be up to 5 MB. Split this one");
+      throw new AppError(HttpStatus.PAYLOAD_TOO_LARGE, "file_too_large", "Files can be up to 4 MB. Split this one");
     }
     chunks.push(chunk);
   }

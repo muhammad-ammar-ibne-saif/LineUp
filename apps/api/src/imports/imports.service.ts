@@ -36,6 +36,8 @@ export class ImportsService {
     return this.database.tenant(workspace.id, async (tx) => {
       const [found] = await tx.select().from(leadImports).where(eq(leadImports.id, importId));
       if (!found) throw notFound("Import");
+      // The page asks every moment while an import runs, which also restarts one that was cut off.
+      if (found.status === "queued" || found.status === "running") this.runner.wake();
       const sample = await tx
         .select({ cells: importRows.cells })
         .from(importRows)

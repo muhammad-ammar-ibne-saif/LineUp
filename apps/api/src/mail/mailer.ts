@@ -20,8 +20,9 @@ export class Mailer {
   /** Returns whether the mail server took the message. A mail outage must not undo saved work. */
   async send(mail: Mail): Promise<boolean> {
     if (!this.transport) {
-      // Configuration refuses to start in production without SMTP, so this is development only.
-      logger.info({ mail }, "email not sent: SMTP_URL is empty");
+      // The text holds sign-in links, so only a developer's own log may show it.
+      if (this.config.NODE_ENV === "development") logger.info({ mail }, "email not sent: SMTP_URL is empty");
+      else logger.error({ subject: mail.subject }, "email not sent: SMTP_URL is empty");
       return false;
     }
     try {

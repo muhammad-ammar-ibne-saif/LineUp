@@ -16,10 +16,6 @@ const schema = z
   .refine((env) => env.NODE_ENV !== "production" || env.WEB_URL.startsWith("https://"), {
     path: ["WEB_URL"],
     message: "must use https in production",
-  })
-  .refine((env) => env.NODE_ENV !== "production" || env.SMTP_URL, {
-    path: ["SMTP_URL"],
-    message: "is required in production",
   });
 
 export type Config = z.infer<typeof schema>;

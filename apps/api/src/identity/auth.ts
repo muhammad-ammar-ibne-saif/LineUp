@@ -1,3 +1,4 @@
+import { waitUntil } from "@vercel/functions";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
@@ -54,11 +55,12 @@ export function createAuth(config: Config, database: Database, mailer: Mailer) {
       resetPasswordTokenExpiresIn: HOUR,
       sendResetPassword: async ({ user, url }) => {
         // Not awaited: the response time must not show whether the address has an account.
-        void mailer.send({
+        const sending = mailer.send({
           to: user.email,
           subject: "Reset your password",
           text: `Hello ${user.name},\n\nChoose a new password here:\n${url}\n\nThe link works for one hour. If you did not ask for it, you can ignore this email.`,
         });
+        waitUntil(sending);
       },
     },
     session: { expiresIn: 12 * HOUR, updateAge: HOUR },

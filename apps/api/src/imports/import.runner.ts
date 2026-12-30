@@ -1,4 +1,5 @@
 import { Injectable, type BeforeApplicationShutdown, type OnApplicationBootstrap } from "@nestjs/common";
+import { waitUntil } from "@vercel/functions";
 import { and, asc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import type { ImportRowStatus } from "@callcenter/contracts";
 import { logger } from "../common/logger.js";
@@ -51,6 +52,8 @@ export class ImportRunner implements OnApplicationBootstrap, BeforeApplicationSh
           this.wake();
         }
       });
+    // Serverless hosts pause a process once it has answered. This asks for time to finish; elsewhere it does nothing.
+    waitUntil(this.running);
   }
 
   private async drain(): Promise<void> {

@@ -67,7 +67,7 @@ describe("reading files", () => {
     expect(await refused(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0]))).toBe(422);
     expect(await refused(zip({ "a.xml": "x" }))).toBe(422);
     expect(await refused(zip({ "a.xml": "x" }, 4_000_000_000))).toBe(422);
-    expect(await refused(Buffer.alloc(5 * 1024 * 1024 + 1, 65))).toBe(413);
+    expect(await refused(Buffer.alloc(4 * 1024 * 1024 + 1, 65))).toBe(413);
     expect((await space.owner.get(`${space.at}/imports`)).body).toEqual([]);
   });
 

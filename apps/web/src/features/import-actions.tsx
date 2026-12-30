@@ -23,7 +23,7 @@ export function UploadFile({ at, slug }: { at: string; slug: string }) {
 
   async function upload(file: File | undefined) {
     if (!file) return;
-    if (file.size > IMPORT_LIMITS.bytes) return setState({ pending: false, message: "Files can be up to 5 MB. Split this one" });
+    if (file.size > IMPORT_LIMITS.bytes) return setState({ pending: false, message: "Files can be up to 4 MB. Split this one" });
     setState({ pending: true, message: "" });
     try {
       const { id } = await send<{ id: string }>("POST", `${at}/imports?name=${encodeURIComponent(file.name)}`, file);

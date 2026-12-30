@@ -1,4 +1,4 @@
-# Call center platform
+# LineUp
 
 Multi-tenant software for call centers. `apps/web` is the Next.js interface, `apps/api` the NestJS API with its PostgreSQL schema, and `packages/contracts` the validation rules and types they share.
 
@@ -39,6 +39,16 @@ Without `SMTP_URL`, emails (with their invitation links) are printed in the API 
 ## Imports
 
 PostgreSQL is the queue. `ImportRunner` inside the API takes one import at a time and commits it in batches, so a restart continues at the next row and several API instances can run together. Files are parsed in a separate thread with a memory limit and are never written to disk.
+
+## Vercel
+
+`vercel.json` runs the web app and the API as two services in one project, with `/api` going to the API.
+
+- `WEB_URL`: the site's own https address
+- `DATABASE_URL`: the restricted login, over a direct (not pooled) connection
+- `AUTH_SECRET`, `MAIL_FROM` and `SMTP_URL`. Without `SMTP_URL` the site runs, but invitations and password resets are not delivered.
+
+Set them for Production only, so previews never touch live data. Run migrations from your own machine with `DATABASE_OWNER_URL`, and never give that address to Vercel.
 
 ## Production
 
