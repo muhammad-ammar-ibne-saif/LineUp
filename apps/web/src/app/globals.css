@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Colour only ever means status. Actions, links and navigation stay in ink. */
+:root {
+  color-scheme: light;
+  --canvas: #eef0ee;
+  --panel: #fbfcfa;
+  --ink: #18201d;
+  --muted: #55615c;
+  --line: #d3d9d5;
+  --edge: #7c8883;
+  --go: #0c6b3c;
+  --go-tint: #dcefe3;
+  --wait: #7d4e00;
+  --wait-tint: #f8e8c8;
+  --stop: #a8231b;
+  --stop-tint: #f9deda;
+  --focus: #2457d6;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #101413;
+  --panel: #181d1b;
+  --ink: #e7ece9;
+  --muted: #9ba8a2;
+  --line: #2c3431;
+  --edge: #74817b;
+  --go: #5fd598;
+  --go-tint: #14301f;
+  --wait: #f0b952;
+  --wait-tint: #35270b;
+  --stop: #ff9b91;
+  --stop-tint: #3d1916;
+  --focus: #8fb0ff;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-go: var(--go);
+  --color-go-tint: var(--go-tint);
+  --color-wait: var(--wait);
+  --color-wait-tint: var(--wait-tint);
+  --color-stop: var(--stop);
+  --color-stop-tint: var(--stop-tint);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.3;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.15;
+  --text-figure: 2.5rem;
+  --text-figure--line-height: 1;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(8 12 10 / 0.55);
+  }
+}

@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+
+networkConcurrency: 6
+childConcurrency: 1
+
+# Install scripts are refused unless listed here as true.
+allowBuilds:
+  "@embedded-postgres/windows-x64": true
+  "@swc/core": false
+  esbuild: false
+  sharp: false

@@ -1,0 +1,19 @@
+{
+  "name": "callcenter",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @callcenter/contracts build && pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @callcenter/api db:generate",
+    "db:migrate": "pnpm --filter @callcenter/api db:migrate",
+    "db:bootstrap": "pnpm --filter @callcenter/api db:bootstrap",
+    "db:local": "pnpm --filter @callcenter/api db:local"
+  }
+}
