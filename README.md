@@ -48,7 +48,13 @@ PostgreSQL is the queue. `ImportRunner` inside the API takes one import at a tim
 - `DATABASE_URL`: the restricted login, over a direct (not pooled) connection
 - `AUTH_SECRET`, `MAIL_FROM` and `SMTP_URL`. Without `SMTP_URL` the site runs, but invitations and password resets are not delivered.
 
-Set them for Production only, so previews never touch live data. Run migrations from your own machine with `DATABASE_OWNER_URL`, and never give that address to Vercel.
+Set them for Production only, so previews never touch live data. Never give `DATABASE_OWNER_URL` to Vercel. Keep it with `DATABASE_URL` in `apps/api/.env.live`, which git ignores, and use it from your own machine:
+
+```sh
+pnpm --filter @callcenter/api exec tsx --env-file=.env.live scripts/migrate.ts
+```
+
+Run this before deploying code that needs new tables. `scripts/bootstrap.ts` creates the first platform owner the same way.
 
 ## Production
 
